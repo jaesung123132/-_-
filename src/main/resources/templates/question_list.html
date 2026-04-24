@@ -1,0 +1,38 @@
+<html layout:decorate="~{layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<div layout:fragment="content" class="container my-3">
+  <div class="row my-3">
+    <div class="col-6">
+      <h2>질문 목록</h2>
+    </div>
+    <div class="col-6">
+      <form th:action="@{/question/list}" method="get" class="d-flex">
+        <input type="text" name="keyword" th:value="${keyword}" class="form-control me-2" placeholder="검색어를 입력하세요">
+        <button type="submit" class="btn btn-outline-secondary">검색</button>
+      </form>
+    </div>
+  </div>
+  <table class="table">
+    <thead class="table-dark">
+    <tr>
+      <th>번호</th>
+      <th>제목</th>
+      <th>작성일시</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="question, loop : ${questionList}">
+      <td th:text="${loop.count}"></td>
+      <td>
+        <a th:href="@{|/question/detail/${question.id}|}" th:text="${question.subject}"></a>
+        <span class="text-danger small ms-2"
+              th:if="${#lists.size(question.answers) > 0}"
+              th:text="${#lists.size(question.answers)}"></span>
+      </td>
+      <td th:text="${#temporals.format(question.createDate, 'yyyy-MM-dd HH:mm')}"></td>
+    </tr>
+    </tbody>
+  </table>
+  <a th:href="@{/question/create}" class="btn btn-primary">질문 등록하기</a>
+</div>
+</html>
